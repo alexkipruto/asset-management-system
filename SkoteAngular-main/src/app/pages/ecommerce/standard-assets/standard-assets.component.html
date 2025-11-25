@@ -1,0 +1,218 @@
+<div class="container-fluid mt-4">
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow p-4 border-start border-info border-4">
+            <h4 class="mb-3 text-info">{{ isEdit ? 'Edit Standard Asset' : 'Add Standard Asset' }}</h4>
+
+    <form (ngSubmit)="save()" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Asset Description</label>
+        <input type="text" [(ngModel)]="selected.assetDescription" name="assetDescription" class="form-control" placeholder="Description" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Serial Number</label>
+        <input type="text" [(ngModel)]="selected.serialNumber" name="serialNumber" class="form-control" placeholder="Serial Number">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Make / Model</label>
+        <input type="text" [(ngModel)]="selected.makeModel" name="makeModel" class="form-control" placeholder="Make/Model">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Tag Number</label>
+        <input type="text" [(ngModel)]="selected.tagNumber" name="tagNumber" class="form-control" placeholder="Tag Number">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">PV Number</label>
+        <input type="text" [(ngModel)]="selected.pvNumber" name="pvNumber" class="form-control" placeholder="PV Number">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Purchase Amount</label>
+        <input type="number" [(ngModel)]="selected.purchaseAmount" name="purchaseAmount" class="form-control" placeholder="Purchase Amount">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Depreciation Rate (%)</label>
+        <input type="number" [(ngModel)]="selected.depreciationRate" name="depreciationRate" class="form-control" placeholder="Depreciation Rate (%)">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Annual Depreciation</label>
+        <input type="number" [(ngModel)]="selected.annualDepreciation" name="annualDepreciation" class="form-control" placeholder="Annual Depreciation">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Accumulated Depreciation</label>
+        <input type="number" [(ngModel)]="selected.accumulatedDepreciation" name="accumulatedDepreciation" class="form-control" placeholder="Accumulated Depreciation">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Net Book Value</label>
+        <input type="number" [(ngModel)]="selected.netBookValue" name="netBookValue" class="form-control" placeholder="Net Book Value">
+      </div>
+
+      <!-- Department -->
+      <div class="col-md-6">
+        <label class="form-label">Department</label>
+        <select class="form-select" [(ngModel)]="selected.department" name="department" (change)="onDepartmentChange()" required>
+          <option value="">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+        </select>
+      </div>
+
+      <!-- Department Unit -->
+      <div class="col-md-6">
+        <label class="form-label">Department Unit</label>
+        <select class="form-select" [(ngModel)]="selected.departmentUnit" name="departmentUnit" required>
+          <option value="">Select Unit</option>
+          <option *ngFor="let unit of units" [value]="unit">{{ unit }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Responsible Officer</label>
+        <input type="text" [(ngModel)]="selected.responsibleOfficer" name="responsibleOfficer" class="form-control" placeholder="Responsible Officer">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Location</label>
+        <input type="text" [(ngModel)]="selected.location" name="location" class="form-control" placeholder="Location">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Condition</label>
+        <input type="text" [(ngModel)]="selected.assetCondition" name="assetCondition" class="form-control" placeholder="Condition">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Notes</label>
+        <textarea [(ngModel)]="selected.notes" name="notes" class="form-control" placeholder="Notes"></textarea>
+      </div>
+
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-info me-2">
+                        <i class="fa fa-save me-1"></i> {{ isEdit ? 'Update' : 'Create' }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="resetForm()">
+                        <i class="fa fa-times me-1"></i> Clear
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div id="standard-asset-table" class="card shadow p-3 border-start border-dark border-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+                <h5 class="text-dark">Standard Assets ({{ assets.length }} Records)</h5>
+                <div>
+                    <button class="btn btn-outline-success btn-sm me-2" (click)="exportToExcel()">
+                        <i class="fa fa-file-excel"></i> Excel
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm me-2" (click)="exportToPDF()">
+                        <i class="fa fa-file-pdf"></i> PDF
+                    </button>
+                    <button class="btn btn-outline-dark btn-sm" (click)="printTable()">
+                        <i class="fa fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-responsive" style="overflow-x: auto;">
+                <table class="table table-bordered table-hover table-striped align-middle" style="font-size: 0.85rem; min-width: 100%;">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-center" style="min-width: 50px;">ID</th>
+                            <th style="min-width: 150px;">Description</th>
+                            <th style="min-width: 100px;">Serial</th>
+                            <th style="min-width: 100px;">Model</th>
+                            <th style="min-width: 80px;">Tag</th>
+                            <th style="min-width: 110px;">Delivery Date</th>
+                            <th style="min-width: 110px;">Contract Date</th>
+                            <th style="min-width: 80px;">PV</th>
+                            <th class="text-end" style="min-width: 100px;">Purchase</th>
+                            <th class="text-end" style="min-width: 80px;">Rate %</th>
+                            <th class="text-end" style="min-width: 100px;">Annual Dep.</th>
+                            <th class="text-end" style="min-width: 110px;">Accum. Dep.</th>
+                            <th class="text-end" style="min-width: 100px;">NBV</th>
+                            <th style="min-width: 120px;">Officer</th>
+                            <th style="min-width: 100px;">Location</th>
+                            <th style="min-width: 90px;">Condition</th>
+                            <th style="min-width: 100px;">Dept</th>
+                            <th style="min-width: 100px;">Unit</th>
+                            <th style="min-width: 120px;">Notes</th>
+                            <th class="no-print text-center" style="min-width: 100px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let asset of assets">
+                            <td class="text-center">{{ asset.id }}</td>
+                            <td>{{ asset.assetDescription }}</td>
+                            <td>{{ asset.serialNumber }}</td>
+                            <td>{{ asset.makeModel }}</td>
+                            <td>{{ asset.tagNumber }}</td>
+                            <td>{{ asset.deliveryDate | date:'yyyy-MM-dd' }}</td>
+                            <td>{{ asset.contractDate | date:'yyyy-MM-dd' }}</td>
+                            <td>{{ asset.pvNumber }}</td>
+                            <td class="text-end fw-bold">{{ asset.purchaseAmount | number:'1.2-2' }}</td>
+                            <td class="text-end">{{ asset.depreciationRate }}</td>
+                            <td class="text-end">{{ asset.annualDepreciation | number:'1.2-2' }}</td>
+                            <td class="text-end">{{ asset.accumulatedDepreciation | number:'1.2-2' }}</td>
+                            <td class="text-end text-success fw-bold">{{ asset.netBookValue | number:'1.2-2' }}</td>
+                            <td>{{ asset.responsibleOfficer }}</td>
+                            <td>{{ asset.location }}</td>
+                            <td>{{ asset.assetCondition }}</td>
+                            <td>{{ asset.department }}</td>
+                            <td>{{ asset.departmentUnit }}</td>
+                            <td>{{ asset.notes }}</td>
+                            <td class="no-print text-center">
+                                <button class="btn btn-sm btn-warning me-1" (click)="edit(asset)">
+                                    <i class="fa fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" (click)="delete(asset.id)">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="assets.length === 0">
+                            <td colspan="20" class="text-center text-muted">No standard assets recorded.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<style>
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    .container-fluid {
+        max-width: 100% !important;
+    }
+    table {
+        font-size: 0.7rem !important;
+    }
+}
+
+.table-responsive {
+    display: block;
+    width: 100%;
+}
+
+@media (min-width: 1400px) {
+    .table-responsive {
+        overflow-x: visible;
+    }
+}
+</style>
