@@ -1,0 +1,122 @@
+<div class="container mt-4">
+  <div class="card shadow p-4 border-start border-primary border-4">
+    <h4 class="mb-3 text-primary">{{ isEdit ? 'Edit Motor Vehicle' : 'Add Motor Vehicle' }}</h4>
+
+    <form (ngSubmit)="save()" class="row g-3">
+      <div class="col-md-3">
+        <label for="registrationNumber" class="form-label">Registration Number</label>
+        <input type="text" [(ngModel)]="selected.registrationNumber" name="registrationNumber" class="form-control" placeholder="Registration Number" required>
+      </div>
+      <div class="col-md-3">
+        <label for="make" class="form-label">Make</label>
+        <input type="text" [(ngModel)]="selected.make" name="make" class="form-control" placeholder="Make" required>
+      </div>
+      <div class="col-md-3">
+        <label for="model" class="form-label">Model</label>
+        <input type="text" [(ngModel)]="selected.model" name="model" class="form-control" placeholder="Model" required>
+      </div>
+      <div class="col-md-3">
+        <label for="yearOfManufacture" class="form-label">Year of Manufacture</label>
+        <input type="number" [(ngModel)]="selected.yearOfManufacture" name="yearOfManufacture" class="form-control" placeholder="Year of Manufacture" required>
+      </div>
+
+      <div class="col-md-4">
+        <label for="engineNumber" class="form-label">Engine Number</label>
+        <input type="text" [(ngModel)]="selected.engineNumber" name="engineNumber" class="form-control" placeholder="Engine Number">
+      </div>
+      <div class="col-md-4">
+        <label for="chassisNumber" class="form-label">Chassis Number</label>
+        <input type="text" [(ngModel)]="selected.chassisNumber" name="chassisNumber" class="form-control" placeholder="Chassis Number">
+      </div>
+
+      <div class="col-md-4">
+        <label for="purchasePrice" class="form-label">Purchase Price</label>
+        <input type="number" [(ngModel)]="selected.purchasePrice" name="purchasePrice" class="form-control" placeholder="Purchase Price">
+      </div>
+      <div class="col-md-4">
+        <label for="location" class="form-label">Location</label>
+        <input type="text" [(ngModel)]="selected.location" name="location" class="form-control" placeholder="Location">
+      </div>
+      <div class="col-md-4">
+        <label for="responsibleOfficer" class="form-label">Responsible Officer</label>
+        <input type="text" [(ngModel)]="selected.responsibleOfficer" name="responsibleOfficer" class="form-control" placeholder="Responsible Officer">
+      </div>
+
+      <!-- Department -->
+      <div class="col-md-6">
+        <label for="department" class="form-label">Department</label>
+        <select class="form-select" [(ngModel)]="selected.department" name="department" (change)="onDepartmentChange()" required>
+          <option value="">Select Department</option>
+          <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+        </select>
+      </div>
+
+      <!-- Department Unit -->
+      <div class="col-md-6">
+        <label for="departmentUnit" class="form-label">Department Unit</label>
+        <select class="form-select" [(ngModel)]="selected.departmentUnit" name="departmentUnit" required>
+          <option value="">Select Unit</option>
+          <option *ngFor="let unit of units" [value]="unit">{{ unit }}</option>
+        </select>
+      </div>
+
+      <div class="col-12 text-end">
+        <button type="submit" class="btn btn-success me-2">
+          <i class="fa fa-save me-1"></i> {{ isEdit ? 'Update' : 'Create' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetForm()">
+          <i class="fa fa-times me-1"></i> Clear
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card mt-4 shadow p-3 border-start border-dark border-4">
+    <h5 class="mb-3">Motor Vehicle Records</h5>
+    <table class="table table-bordered table-hover table-striped text-center align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Reg. No</th>
+          <th>Make</th>
+          <th>Model</th>
+          <th>Year</th>
+          <th>Engine</th>
+          <th>Chassis</th>
+          <th>Purchase Date</th>
+          <th>Price</th>
+          <th>Location</th>
+          <th>Officer</th>
+          <th>Department</th>
+          <th>Unit</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vehicle of vehicles">
+          <td>{{ vehicle.id }}</td>
+          <td>{{ vehicle.registrationNumber }}</td>
+          <td>{{ vehicle.make }}</td>
+          <td>{{ vehicle.model }}</td>
+          <td>{{ vehicle.yearOfManufacture }}</td>
+          <td>{{ vehicle.engineNumber }}</td>
+          <td>{{ vehicle.chassisNumber }}</td>
+          <td>{{ vehicle.purchaseDate | date:'yyyy-MM-dd' }}</td>
+          <td>{{ vehicle.purchasePrice | currency }}</td>
+          <td>{{ vehicle.location }}</td>
+          <td>{{ vehicle.responsibleOfficer }}</td>
+          <td>{{ vehicle.department }}</td>
+          <td>{{ vehicle.departmentUnit }}</td>
+          <td>
+            <button class="btn btn-sm btn-warning me-1" (click)="edit(vehicle)">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="delete(vehicle.id)">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
